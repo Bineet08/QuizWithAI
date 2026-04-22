@@ -1,50 +1,48 @@
-                    ┌─────────────────────────────┐
-                    │        Mobile / Web UI      │
-                    │  Flutter / React Frontend   │
-                    └──────────────┬──────────────┘
-                                   │ REST API / WebSocket
-                                   ▼
-                    ┌─────────────────────────────┐
-                    │        Backend Server       │
-                    │     FastAPI / Node.js       │
-                    └───────┬─────────┬───────────┘
-                            │         │
-            ┌───────────────┘         └───────────────┐
-            ▼                                         ▼
-┌─────────────────────────┐             ┌─────────────────────────┐
-│  Question Service       │             │  Chat Service           │
-│  - Generate questions   │             │  - Continue discussion  │
-│  - Difficulty filter    │             │  - Explain answers      │
-│  - Question type filter │             │  - Give hints           │
-└──────────┬──────────────┘             └──────────┬──────────────┘
-           │                                       │
-           └───────────────┬───────────────────────┘
-                           ▼
-              ┌─────────────────────────┐
-              │     AI Provider Layer   │
-              │ Common Interface        │
-              │                         │
-              │ - OpenAI                │
-              │ - Gemini                │
-              │ - Local Model           │
-              └──────────┬──────────────┘
-                         │
-                         ▼
-              ┌─────────────────────────┐
-              │ External AI APIs        │
-              │ or Local LLM            │
-              └─────────────────────────┘
-
-                         │
-                         ▼
-              ┌─────────────────────────┐
-              │ Database                │
-              │ MongoDB / Firebase      │
-              │                         │
-              │ Stores:                 │
-              │ - Users                 │
-              │ - Questions             │
-              │ - Chat history          │
-              │ - Weak topics           │
-              │ - Saved quizzes         │
-              └─────────────────────────┘
+┌──────────────────────────────────────────────┐
+│           Mobile / Web UI                    │
+│        Flutter / React + Next.js             │
+└─────────────────────┬────────────────────────┘
+                      │ HTTPS / WebSocket
+                      ▼
+┌──────────────────────────────────────────────┐
+│              API Gateway                     │
+│    (Rate Limiting · Auth Check · Routing)    │
+└───┬─────────┬──────────┬────────┬────────────┘
+    │         │          │        │
+    ▼         ▼          ▼        ▼
+┌───────┐ ┌───────┐ ┌───────┐ ┌──────────┐
+│ Auth  │ │  Q    │ │ Chat  │ │   File   │
+│Service│ │Service│ │Service│ │  Service │
+│       │ │       │ │       │ │          │
+│- JWT  │ │- Gen  │ │- Hint │ │- Upload  │
+│- OAuth│ │-Filter│ │- Solve│ │- Parse   │
+│- Reg  │ │- Save │ │- Hist │ │- Extract │
+└───┬───┘ └───┬───┘ └───┬───┘ └────┬─────┘
+    │         │          │          │
+    │         └────┬─────┘          │
+    │              ▼                │
+    │   ┌─────────────────────┐     │
+    │   │   AI Provider Layer │     │
+    │   │                     │     │
+    │   │  ┌───────────────┐  │     │
+    │   │  │  generateQ()  │  │     │
+    │   │  │  chat()       │  │     │
+    │   │  │  summarize()  │◄─┼─────┘
+    │   │  │  explain()    │  │
+    │   │  └──────┬────────┘  │
+    │   │         │           │
+    │   │  ┌──────▼────────┐  │
+    │   │  │ Claude API    │  │
+    │   │  │ Gemini API    │  │
+    │   │  │ OpenAI API    │  │
+    │   │  │ Local (Ollama)│  │
+    │   │  └───────────────┘  │
+    │   └─────────────────────┘
+    │
+    ▼
+┌─────────────────────────────────────────┐
+│              MongoDB                    │
+│                                         │
+│  users        questions    attempts     │
+│  chats        saved_sets   sessions     │
+└─────────────────────────────────────────┘

@@ -187,32 +187,5 @@ Avoids generating the same type of question repeatedly.
 
 ---
 
-# Best Project Names
 
-* IntelliQuiz
-* TopicMind
-* AskWise
-* AI Exam Forge
-* VivaBot
-* QuestGen AI
-* SyllabusIQ
-* BrainPaper
-
----
-
-# Best Version for Final Year / Major Project
-
-"An AI-based adaptive question generation and learning assistant using topic understanding and conversational chatbot integration."
-
-Possible modules:
-
-1. User Authentication
-2. Topic Input Module
-3. Question Generator Module
-4. AI Chatbot Module
-5. History and Analytics Module
-6. PDF Export Module
-7. Performance Tracking Module
-
-This is strong enough for a semester project, internship project, hackathon, or even a startup prototype.
 
