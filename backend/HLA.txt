@@ -1,0 +1,68 @@
+Endpoints :
+	POST /generate-questions
+	POST /chat
+	GET /history
+	POST /save-question
+	GET /weak-topics
+	
+Questions:
+	{
+	  "topic": "Thermodynamics",
+	  "difficulty": "medium",
+	  "type": "MCQ",
+	  "count": 5
+	}
+	Internal prompt:
+		Generate 5 medium-difficulty MCQs on Thermodynamics.
+		Return JSON only:
+		[
+		  {
+		    "question": "...",
+		    "options": ["A","B","C","D"],
+		    "answer": "B",
+		    "explanation": "..."
+		  }
+		]
+	
+AI Provider Layer:
+	AIProvider
+ 	├── generateQuestions()
+ 	├── chat()
+ 	└── summarize()
+ 	
+ 	
+ Database:
+ 	USER:
+ 		{
+		  "id": "u1",
+		  "name": "Ankit",
+		  "email": "...",
+		  "weakTopics": ["Thermodynamics", "Kinematics"]
+		}
+		
+	Questions:
+		{
+		  "id": "q1",
+		  "topic": "Thermodynamics",
+		  "difficulty": "medium",
+		  "type": "MCQ",
+		  "question": "...",
+		  "options": ["A", "B", "C", "D"],
+		  "answer": "B",
+		  "explanation": "..."
+		}
+		
+	Chats:
+		{
+		  "questionId": "q1",
+		  "messages": [
+		    {
+		      "role": "user",
+		      "text": "Why is B correct?"
+		    },
+		    {
+		      "role": "assistant",
+		      "text": "..."
+		    }
+		  ]
+		}

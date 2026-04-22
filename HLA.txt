@@ -1,0 +1,50 @@
+                    ┌─────────────────────────────┐
+                    │        Mobile / Web UI      │
+                    │  Flutter / React Frontend   │
+                    └──────────────┬──────────────┘
+                                   │ REST API / WebSocket
+                                   ▼
+                    ┌─────────────────────────────┐
+                    │        Backend Server       │
+                    │     FastAPI / Node.js       │
+                    └───────┬─────────┬───────────┘
+                            │         │
+            ┌───────────────┘         └───────────────┐
+            ▼                                         ▼
+┌─────────────────────────┐             ┌─────────────────────────┐
+│  Question Service       │             │  Chat Service           │
+│  - Generate questions   │             │  - Continue discussion  │
+│  - Difficulty filter    │             │  - Explain answers      │
+│  - Question type filter │             │  - Give hints           │
+└──────────┬──────────────┘             └──────────┬──────────────┘
+           │                                       │
+           └───────────────┬───────────────────────┘
+                           ▼
+              ┌─────────────────────────┐
+              │     AI Provider Layer   │
+              │ Common Interface        │
+              │                         │
+              │ - OpenAI                │
+              │ - Gemini                │
+              │ - Local Model           │
+              └──────────┬──────────────┘
+                         │
+                         ▼
+              ┌─────────────────────────┐
+              │ External AI APIs        │
+              │ or Local LLM            │
+              └─────────────────────────┘
+
+                         │
+                         ▼
+              ┌─────────────────────────┐
+              │ Database                │
+              │ MongoDB / Firebase      │
+              │                         │
+              │ Stores:                 │
+              │ - Users                 │
+              │ - Questions             │
+              │ - Chat history          │
+              │ - Weak topics           │
+              │ - Saved quizzes         │
+              └─────────────────────────┘
